@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerCycle & SDG 7 Quiz</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        padding: 50px;
+    }
+    .quiz-container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        max-width: 500px;
+        width: 100%;
+    }
+    h2 {
+        color: #333;
+    }
+    .question {
+        margin-bottom: 20px;
+    }
+    button {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #3498db;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #2980b9;
+    }
+    .correct {
+        background: #2ecc71 !important;
+    }
+    .wrong {
+        background: #e74c3c !important;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h2>PowerCycle & SDG 7 Quiz</h2>
+
+    <div class="question" data-answer="B">
+        <p>1️⃣ What is SDG 7 about?</p>
+        <button>A) Quality Education</button>
+        <button>B) Affordable and Clean Energy</button>
+        <button>C) Climate Action</button>
+    </div>
+
+    <div class="question" data-answer="A">
+        <p>2️⃣ What problem is PowerCycle solving?</p>
+        <button>A) Dirty Energy Problem</button>
+        <button>B) Air Pollution</button>
+        <button>C) Plastic Waste</button>
+    </div>
+
+    <div class="question" data-answer="C">
+        <p>3️⃣ Which is NOT one of PowerCycle’s values?</p>
+        <button>A) Sustainability</button>
+        <button>B) Inclusion</button>
+        <button>C) Competition</button>
+    </div>
+</div>
+
+<script>
+const questions = document.querySelectorAll('.question');
+
+questions.forEach(q => {
+    const buttons = q.querySelectorAll('button');
+    const correctAnswer = q.getAttribute('data-answer');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if(btn.textContent.startsWith(correctAnswer)) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+            buttons.forEach(b => b.disabled = true);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
